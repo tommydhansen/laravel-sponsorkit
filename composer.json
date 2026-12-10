@@ -1,0 +1,73 @@
+{
+    "name": "sponsorkit/laravel",
+    "description": "Laravel integration for Sponsorkit: verify supporters in middleware, gate Blade views, and sign in from Artisan.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "sponsorship",
+        "github-sponsors",
+        "open-collective",
+        "donations",
+        "open-source",
+        "funding"
+    ],
+    "homepage": "https://ffmathy.github.io/sponsorkit/docs/",
+    "authors": [
+        {
+            "name": "Sponsorkit contributors"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "illuminate/console": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0",
+        "sponsorkit/sponsorkit": "^1.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.5",
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Send Sponsorkit's API requests through Laravel's HTTP client (so Http::fake() works)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sponsorkit\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sponsorkit\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sponsorkit\\Laravel\\SponsorkitServiceProvider"
+            ],
+            "aliases": {
+                "Sponsorkit": "Sponsorkit\\Laravel\\Facades\\Sponsorkit",
+                "SponsorkitSession": "Sponsorkit\\Laravel\\Facades\\SponsorkitSession"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find src tests config -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "link-sdk": [
+            "@php -r \"if (!is_dir('sponsorkit-sdk/sdks/php')) { fwrite(STDERR, 'Clone or symlink a sponsorkit checkout to ./sponsorkit-sdk first' . PHP_EOL); exit(1); }\"",
+            "@composer config repositories.sponsorkit '{\"type\": \"path\", \"url\": \"sponsorkit-sdk/sdks/php\", \"options\": {\"symlink\": true, \"versions\": {\"sponsorkit/sponsorkit\": \"1.0.0\"}}}'"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "scripts-descriptions": {
+        "link-sdk": "Use the PHP SDK from ./sponsorkit-sdk until sponsorkit/sponsorkit is on Packagist (do not commit the change to composer.json)"
+    }
+}
