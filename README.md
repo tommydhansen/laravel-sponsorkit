@@ -8,7 +8,7 @@ a service provider, facades and Laravel-native caching and HTTP.
 Route::get('/pro/export', ExportController::class)->middleware('sponsorkit');
 ```
 
-- Laravel 10–13, PHP 8.1+.
+- Laravel 12–13, PHP 8.2+ (Laravel 10 and 11 are out of support).
 - No account, API key or webhook, like the rest of Sponsorkit.
 - Requests go through Laravel's HTTP client when Guzzle is installed, so `Http::fake()` covers them.
 
@@ -90,11 +90,9 @@ Laravel encrypts cookies, and a cookie your frontend's JavaScript sets isn't enc
 cookie, exclude it from encryption:
 
 ```php
-// bootstrap/app.php (Laravel 11+)
+// bootstrap/app.php
 ->withMiddleware(fn (Middleware $m) => $m->encryptCookies(except: ['sponsorkit_session']))
 ```
-
-On Laravel 10, add it to `$except` in `App\Http\Middleware\EncryptCookies`.
 
 ## Console and desktop apps
 
